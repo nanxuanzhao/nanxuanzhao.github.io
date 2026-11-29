@@ -10,6 +10,17 @@
 	<link rel="stylesheet" href="style.css" type="text/css" />
 	<!-- favicon -->
 	<link rel="shortcut icon" href="img/favicon.ico">
+	<!-- scratch-off + foldable styles -->
+	<style>
+		.scratch { position: relative; display: block; color: #777; border-radius: 6px; }
+		.scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; cursor: crosshair; touch-action: pan-y; transition: opacity .6s ease; }
+		.scratch.revealed canvas { opacity: 0; pointer-events: none; }
+		details.fold > summary { list-style: none; cursor: pointer; }
+		details.fold > summary::-webkit-details-marker { display: none; }
+		details.fold .fold-hint { display: block; margin-top: 28px; font-size: .9em; color: #999; text-align: center; }
+		details.fold .fold-hint::before { content: "\25B8  show"; }
+		details.fold[open] .fold-hint::before { content: "\25BE  hide"; }
+	</style>
 </head>
 	
 <body>
@@ -37,18 +48,23 @@
 						<div class="grid-4">
 							
 							<p style=" text-align:left;">
-								I  am a Research Scientist at <a href="https://research.adobe.com">Adobe Research</a> (<a href="https://research.adobe.com/news/building-technologies-to-help-people-express-their-creativity/">A cute official chat 💬</a>). I was previously an Assistant Professor in the <a href="https://www.bath.ac.uk/departments/department-of-computer-science/">Department of Computer Science</a>, <a href="https://www.bath.ac.uk/">University of Bath</a>.
+								I  am a Member of Staff at <a href="https://runwayml.com">Runway</a>. I was a Senior/Staff Research Scientist at <a href="https://research.adobe.com">Adobe Research</a> (<a href="https://research.adobe.com/news/building-technologies-to-help-people-express-their-creativity/">A cute official chat 💬</a>), and previously an Assistant Professor in the <a href="https://www.bath.ac.uk/departments/department-of-computer-science/">Department of Computer Science</a>, <a href="https://www.bath.ac.uk/">University of Bath</a>.
 								During my study, I was fortunate to work with <a href="https://scholar.google.com/citations?user=3M9mssIAAAAJ&hl=en"> Zoya Bylinskii </a>, <a href="http://www.cs.cityu.edu.hk/~rynson/"> Prof. Rynson W.H. Lau</a>, <a href='http://dahua.site'>Prof. Dahua Lin</a>, <a href="https://scholar.google.com/citations?user=c3PYmxUAAAAJ&hl=en"> Steve Lin </a>, <a href="https://www.seas.harvard.edu/person/hanspeter-pfister"> Prof. Hanspeter Pfister</a>, and <a href="https://scholar.google.com/citations?user=lH4zgcIAAAAJ&hl=en"> Zhirong Wu </a>.   
 								<br>
 								<br>
-								At Adobe, I initiated and led the instruction-based image editing research, which has been adopted in <a href="https://firefly.adobe.com/">Adobe Products</a>. And 30 patents have been filed/published until end of 2025.
+								At Runway, we are building foundational world models and creative AI tools that make expressive media creation accessible to everyone. At Adobe, I initiated and led the instruction-based image editing research, which has been adopted in <a href="https://firefly.adobe.com/">Adobe Products</a> (e.g., PhotoShop, Firefly). <!--And 30 patents have been filed/published until end of 2025.-->
 								<br>
 								<br>
-								My research lies in the areas of computer graphics, computer vision/machine learning, and human-computer interaction.
-								Recently I am interested in using data wisely for <i>content generation & editing</i> and <i>data-driven graphic design</i>. I am more focus on multi-modal control for customizing pixels, vectors, and 3D shapes.
+								<span class="scratch" title="Scratch to reveal (double-click to reveal all)">
+								My research lies in the areas of computer graphics, computer vision/machine learning, and human-computer interaction. 
+								(Partially,) I am always interested in using data wisely for <i>content creation</i>. I am more focus on multi-modal control for customizing pixels, vectors, and 3D shapes in a unified system.
 								<br>
 								<br>
-								<span style="color:red">We are actively looking for research interns. If you are interested in doing research project(s) at Adobe or remote collaboration with me, please drop me an email with your CV.</span>
+								<!--<span style="color:red">We are actively looking for research interns. If you are interested in doing research project(s) at Adobe or remote collaboration with me, please drop me an email with your CV.</span>-->
+								<span style="color:red">We are **not** looking for research interns at Runway but I am open for reserach discussion and remote collaboration, please feel free to drop me an email.</span>
+								
+								</span>
+								
 								
 								<br>
 								<br>
@@ -62,15 +78,18 @@
 			<br>
 			<!-- Service -->
 			<section class="center">
+				<details class="fold">
+				<summary>
 				<div style="width: 100%; height: 20px; border-bottom: 1px solid #ccc; text-align: center">
 				<span style=" font-size: 1.8em; font-family: 'Lato', sans-serif; background-color: #FFF; padding: 0 10px;">
 					<strong>Selected Service</strong>
 				</span>
 				</div>
-				<br>
+				<span class="fold-hint"></span>
+				</summary>
 				<br>
 				<div class="container">
-					<ul style="text-align: left; list-style-type: disc; padding-left: 20px;">
+					<ul class="scratch" title="Scratch to reveal (double-click to reveal all)" style="text-align: left; list-style-type: disc; padding-left: 20px;">
 						<li>SIGGRAPH Asia 2026, 2023 Paper Committee (AC)</li>
 						<li>CVPR 2026 (Lead) Area Chair</li>
 						<li>PG 2026 Poster Chair</li>
@@ -79,6 +98,7 @@
 						<li>CG&A Associate Editor</li>
 					</ul>
 				</div>
+				</details>
 			</section>
 			
 			<br>
@@ -1068,12 +1088,60 @@
 		<!--Footer-->
 		<footer class="center">
 			<hr>
-			<span>&copy; Nanxuan Zhao | Last updated: June 2026</span>
+			<span>&copy; Nanxuan Zhao | Last updated: Nov 2026</span>
 		</footer>
 		
 	</div><!-- End Container -->
 	
 	<script>
+		// Scratch-off cards: rub with mouse/finger to reveal; double-click reveals all
+		function initScratch(el) {
+			if (el.dataset.ready || el.offsetWidth === 0) return;
+			el.dataset.ready = '1';
+			const c = document.createElement('canvas');
+			el.appendChild(c);
+			const dpr = window.devicePixelRatio || 1, w = el.offsetWidth, h = el.offsetHeight;
+			c.width = w * dpr; c.height = h * dpr;
+			const ctx = c.getContext('2d');
+			ctx.scale(dpr, dpr);
+			const g = ctx.createLinearGradient(0, 0, w, h);
+			g.addColorStop(0, '#c9c9c9'); g.addColorStop(.5, '#e8e8e8'); g.addColorStop(1, '#bdbdbd');
+			ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+			for (let i = 0; i < w * h / 40; i++) {
+				ctx.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.06)';
+				ctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
+			}
+			ctx.fillStyle = '#888'; ctx.font = "15px 'Lato', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+			ctx.fillText('\u2726  scratch to reveal  \u2726', w / 2, h / 2);
+			ctx.globalCompositeOperation = 'destination-out';
+			ctx.lineCap = 'round'; ctx.lineWidth = 36;
+			let last = null, n = 0;
+			const reveal = () => el.classList.add('revealed');
+			function scratch(e) {
+				if (e.pointerType === 'touch' && e.type === 'pointermove' && !e.buttons) return;
+				const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+				ctx.beginPath();
+				if (last) { ctx.moveTo(last.x, last.y); ctx.lineTo(x, y); ctx.stroke(); }
+				ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+				last = { x, y };
+				if (++n % 15 === 0) {
+					const d = ctx.getImageData(0, 0, c.width, c.height).data;
+					let clear = 0, tot = 0;
+					for (let i = 3; i < d.length; i += 4 * 37) { tot++; if (d[i] === 0) clear++; }
+					if (clear / tot > .45) reveal();
+				}
+			}
+			c.addEventListener('pointermove', scratch);
+			c.addEventListener('pointerdown', scratch);
+			c.addEventListener('pointerleave', () => last = null);
+			c.addEventListener('pointerup', () => last = null);
+			c.addEventListener('dblclick', reveal);
+		}
+		document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.scratch').forEach(initScratch));
+		document.querySelectorAll('details.fold').forEach(d => d.addEventListener('toggle', () => {
+			if (d.open) d.querySelectorAll('.scratch').forEach(initScratch);
+		}));
+
 		// Tag filtering functionality
 		document.addEventListener('DOMContentLoaded', function() {
 			const filterButtons = document.querySelectorAll('.filter-btn');
