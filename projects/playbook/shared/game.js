@@ -82,7 +82,11 @@
       /* the A / B buttons are hidden while a card is open, so its key hints are tappable instead: a tap on a hint does what its key does */
       let n = t, k = null; for (let i = 0; i < 4 && n && n !== panel && !k; i++, n = n.parentElement) k = n.tagName === 'KBD' ? n : n.querySelector(':scope > kbd'); if (!k) return;
       const key = k.textContent.trim(); e.preventDefault();
-      if (key === 'A') handlers.action.forEach((f) => f()); else if (key === 'B') handlers.back.forEach((f) => f()); else if (key.length === 1) dispatchEvent(new KeyboardEvent('keydown', { key: key.toLowerCase(), bubbles: true })); }); }
+      if (key === 'A') handlers.action.forEach((f) => f()); else if (key === 'B') handlers.back.forEach((f) => f()); else if (ARROW[key]) press(ARROW[key]); else if (key.length === 1) dispatchEvent(new KeyboardEvent('keydown', { key: key.toLowerCase(), bubbles: true })); });
+    /* cards with pages (the album): a sideways swipe turns the page, the same as the left / right keys */
+    let sw = null; panel.addEventListener('touchstart', (e) => { const t = e.touches[0]; sw = t ? [t.clientX, t.clientY] : null; }, { passive: true });
+    panel.addEventListener('touchend', (e) => { const t = e.changedTouches[0]; if (!sw || !t || !panelOpen) return; const dx = t.clientX - sw[0], dy = t.clientY - sw[1]; sw = null; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.8) press(dx < 0 ? 'ArrowRight' : 'ArrowLeft'); }, { passive: true }); }
+  const ARROW = { '\u2190': 'ArrowLeft', '\u2192': 'ArrowRight', '\u2191': 'ArrowUp', '\u2193': 'ArrowDown' }, press = (key) => { dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); dispatchEvent(new KeyboardEvent('keyup', { key, bubbles: true })); };
   const closeBtn = () => (matchMedia('(pointer: coarse)').matches ? '<button type="button" class="cu-close" aria-label="Close">\u2715</button>' : '');
   function showPaper(id, extraHTML = '', onClose) {
     const p = byId[id]; ensurePanel(); const link = p.links[0];
