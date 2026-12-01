@@ -38,3 +38,4 @@ kbd{font:inherit;font-weight:700;font-size:.86em;background:var(--key);color:var
 .cu-card,.cu-card *{touch-action:pan-y}.cu-card{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .cu-close{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:42px;height:42px;border:0;border-radius:50%;font:inherit;font-size:19px;font-weight:800;line-height:1;background:var(--key);color:var(--key-ink);box-shadow:0 3px 0 rgba(0,0,0,.25)}.cu-links{gap:10px 20px;font-size:16px}
 @media (pointer:coarse){.panel-open .pad,.panel-open .pad-a,.panel-open .pad-b{display:none}}
+.closeup[hidden]{display:none}
