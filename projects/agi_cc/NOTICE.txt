@@ -1,0 +1,62 @@
+AGI, me, and Content Creation
+=============================
+
+Copyright (c) 2026 Cherry Zhao (Nanxuan Zhao). All rights reserved.
+
+This project (its concept, world, design, text, music and the way the papers are presented) is the work of
+Cherry Zhao (Nanxuan Zhao).
+
+Non-commercial use only. You may view it and share links to it. You may not use it, or any part of it, for
+commercial purposes without written permission from the author. If you show, quote or build on it, credit:
+
+    Cherry Zhao (Nanxuan Zhao), "AGI, me, and Content Creation", https://nxzhao.com
+
+Figures and titles of the research papers shown in the world belong to their authors and publishers.
+Public statements quoted on the discussion board belong to the people who made them; each is shown with its
+source. Notes signed by friends or left anonymously are shared with permission and remain their authors'.
+
+Sounds
+------
+The other sounds are third-party recordings, used under the licences below (none requires attribution; it is
+given anyway). They are not relicensed by this notice.
+
+CC0 (public domain dedication):
+  wind.mp3   from "Wind" by felix.blume (freesound.org/people/felix.blume/sounds/139337/)
+  fire.mp3   from "Fireplace" by inchadney (freesound.org/people/inchadney/sounds/132534/)
+  bong, chime, ding, glass, hello, miss, open, plop, plop2, reel, switch, tick (.mp3)
+             from "Interface Sounds" by Kenney (www.kenney.nl)
+  coin, hop, land, skid (.mp3)
+             from Kenney's starter kits (github.com/KenneyNL)
+
+Pixabay Content License or CC0 (from the open-source app Moodist, github.com/remvze/moodist, whose sounds come
+from those two sources):
+  leaf1-4.mp3, shake.mp3, snow1-4.mp3, rain.mp3, river.mp3, bubbles.mp3, fireworks.mp3
+
+Third-party software
+--------------------
+Built with the following open-source software. Their licences apply to those parts only, and their notices are
+kept here as those licences require.
+
+1. three.js (https://threejs.org), MIT License, Copyright (c) 2010-2026 three.js authors.
+2. meshoptimizer decoder (https://github.com/zeux/meshoptimizer), MIT License,
+   Copyright (c) 2016-2026 Arseny Kapoulkine.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
