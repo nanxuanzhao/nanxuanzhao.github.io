@@ -146,3 +146,4 @@ body:has(#phone-note) .hud{display:none}
 #tag b.lock i::before{content:"";position:absolute;left:.11em;bottom:.46em;width:.22em;height:.26em;border:.09em solid currentColor;border-bottom:0;border-radius:.3em .3em 0 0}
 /* a tablet held upright: one column and larger, so a paper's card uses the width instead of sitting small in the middle */
 @media (min-width:700px) and (max-aspect-ratio:4/5){.paper .cu-card{grid-template-columns:1fr;zoom:1.22;width:min(760px,100%);max-height:calc((100svh - 36px) / 1.22)}.paper .cu-img img{max-height:40svh;width:100%;object-fit:contain}}
+@media (pointer:coarse){#film.on{pointer-events:auto}#film .keys span{padding:6px 2px}}#film .keys .ld{opacity:.8}
