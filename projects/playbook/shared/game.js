@@ -72,25 +72,33 @@
     }
   }
 
+  const touch = matchMedia('(pointer: coarse)').matches;
   /* ---------- close-up panel (Enter on an exhibit) ---------- */
   let panel = null, panelOpen = false, onPanelClose = null;
-  function ensurePanel() { if (panel) return; panel = el('div', 'closeup'); panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-live', 'polite'); document.body.appendChild(panel); }
+  function ensurePanel() { if (panel) return; panel = el('div', 'closeup'); panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-live', 'polite'); document.body.appendChild(panel);
+    /* touch screens: a real Close button at the bottom of every card, and a tap on the dimmed surround closes it too (both go through the same "back" as Esc / B) */
+    panel.addEventListener('click', (e) => { if (!panelOpen) return; const t = e.target; if (t === panel || (t.closest && t.closest('.cu-close'))) { e.preventDefault(); handlers.back.forEach((f) => f()); return; }
+      if (!matchMedia('(pointer: coarse)').matches || (t.closest && t.closest('a'))) return;
+      /* the A / B buttons are hidden while a card is open, so its key hints are tappable instead: a tap on a hint does what its key does */
+      let n = t, k = null; for (let i = 0; i < 4 && n && n !== panel && !k; i++, n = n.parentElement) k = n.tagName === 'KBD' ? n : n.querySelector(':scope > kbd'); if (!k) return;
+      const key = k.textContent.trim(); e.preventDefault();
+      if (key === 'A') handlers.action.forEach((f) => f()); else if (key === 'B') handlers.back.forEach((f) => f()); else if (key.length === 1) dispatchEvent(new KeyboardEvent('keydown', { key: key.toLowerCase(), bubbles: true })); }); }
+  const closeBtn = () => (matchMedia('(pointer: coarse)').matches ? '<button type="button" class="cu-close" aria-label="Close">\u2715</button>' : '');
   function showPaper(id, extraHTML = '', onClose) {
     const p = byId[id]; ensurePanel(); const link = p.links[0];
     panel.innerHTML = `<div class="cu-card"><div class="cu-img"><img src="shared/${p.anim ? 'anim' : 'teasers'}/${p.id}.webp" alt=""></div><div class="cu-text"><span class="cu-zone z-${p.zone}">${ZONES[p.zone]}${p.sub ? ' · ' + esc(p.sub) : ''}</span>` +
       `<h1>${esc(p.title)}</h1><p class="cu-au">${p.authors}</p><p class="cu-vn">${esc(p.venue)}</p>${extraHTML}` +
-      `<p class="cu-keys">${link ? `<kbd>Enter</kbd> open ${esc(link[0].toLowerCase())} page` : 'No project page yet'}<span><kbd>Esc</kbd> step back</span></p></div></div>`;
+      (touch ? `<p class="cu-keys cu-links">${p.links.length ? p.links.map((l) => `<a class="bd-link" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} \u2197</a>`).join('') : 'No project page yet'}</p>` : `<p class="cu-keys">${link ? `<kbd>Enter</kbd> open ${esc(link[0].toLowerCase())} page` : 'No project page yet'}<span><kbd>Esc</kbd> step back</span></p>`) + `</div></div>${closeBtn()}`;
     panel.innerHTML = keys4(panel.innerHTML); panel.dataset.link = link ? link[1] : ''; open(onClose);
   }
-  function showBoard(html, onClose) { ensurePanel(); panel.innerHTML = `<div class="cu-card board">${html}<p class="cu-keys"><span><kbd>Esc</kbd> step back</span></p></div>`; panel.innerHTML = keys4(panel.innerHTML); panel.dataset.link = ''; open(onClose); }
-  function open(onClose) { panel.hidden = false; panelOpen = true; onPanelClose = onClose || null; requestAnimationFrame(() => panel.classList.add('on')); }
-  function closePanel() { if (!panelOpen) return; panelOpen = false; panel.classList.remove('on'); setTimeout(() => { if (!panelOpen) panel.hidden = true; }, 220); onPanelClose && onPanelClose(); }
+  function showBoard(html, onClose) { ensurePanel(); panel.innerHTML = `<div class="cu-card board">${html}${touch ? '' : '<p class="cu-keys"><span><kbd>Esc</kbd> step back</span></p>'}</div>${closeBtn()}`; panel.innerHTML = keys4(panel.innerHTML); panel.dataset.link = ''; open(onClose); }
+  function open(onClose) { panel.hidden = false; panelOpen = true; document.body.classList.add('panel-open'); onPanelClose = onClose || null; requestAnimationFrame(() => panel.classList.add('on')); }
+  function closePanel() { if (!panelOpen) return; panelOpen = false; document.body.classList.remove('panel-open'); panel.classList.remove('on'); setTimeout(() => { if (!panelOpen) panel.hidden = true; }, 220); onPanelClose && onPanelClose(); }
   Input.on('back', closePanel);
   addEventListener('keydown', (e) => { if (!panelOpen || !panel || e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return; const a = panel.querySelector('a[data-key="' + e.key.toLowerCase() + '"]'); if (a) { e.preventDefault(); window.open(a.href, '_blank', 'noopener'); } });
   const Panel = { showPaper, showBoard, close: closePanel, isOpen: () => panelOpen, activate() { if (panel.dataset.link) window.open(panel.dataset.link, '_blank', 'noopener'); } };
 
   /* ---------- hints ---------- */
-  const touch = matchMedia('(pointer: coarse)').matches;
   const keys4 = (h) => (touch ? h.replace(/Hold Enter/g, 'Hold A').replace(/>Enter</g, '>A<').replace(/>Esc</g, '>B<').replace(/← ↑ ↓ →/g, 'pad') : h);
   const keyName = (k) => (touch ? k.replace('Enter', 'A') : k);
   let hud;
